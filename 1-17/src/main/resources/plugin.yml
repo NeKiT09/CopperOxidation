@@ -1,0 +1,7 @@
+name: CopperOxidation
+version: '0.0.1'
+main: org.zawarka.copperOxidation.CopperOxidation17
+api-version: '1.17'
+authors: [ Zawarka03 ]
+
+folia-supported: true
