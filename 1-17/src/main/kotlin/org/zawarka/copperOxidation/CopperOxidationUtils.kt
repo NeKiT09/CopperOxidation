@@ -17,9 +17,12 @@ object CopperOxidationUtils {
 
     // Все "свежие" медные блоки (без префиксов окисления)
     val FRESH_COPPER = mutableSetOf(
-        Material.COPPER_BLOCK, Material.CUT_COPPER, Material.CUT_COPPER_STAIRS,
-        Material.CUT_COPPER_SLAB
+        "COPPER_BLOCK", "CUT_COPPER", "CUT_COPPER_STAIRS",
+        "CUT_COPPER_SLAB", "CHISELED_COPPER", "COPPER_GRATE",
+        "COPPER_BULB", "COPPER_DOOR", "COPPER_TRAPDOOR", "COPPER_CHAIN",
+        "COPPER_LANTERN", "COPPER_CHEST", "COPPER_GOLEM_STATUE", "COPPER_BARS"
     )
+
 }
 
 // ═══════════════════════════════════════════════════════
@@ -30,7 +33,7 @@ object CopperOxidationUtils {
 fun Material.getOxidationState(): CopperOxidationState? {
     if (this.name.startsWith("WAXED_")) return null
     return when {
-        this in FRESH_COPPER -> CopperOxidationState.FRESH
+        this.name in FRESH_COPPER -> CopperOxidationState.FRESH
         this.name.startsWith(CopperOxidationState.EXPOSED.prefix) -> CopperOxidationState.EXPOSED
         this.name.startsWith(CopperOxidationState.WEATHERED.prefix) -> CopperOxidationState.WEATHERED
         this.name.startsWith(CopperOxidationState.OXIDIZED.prefix) -> CopperOxidationState.OXIDIZED

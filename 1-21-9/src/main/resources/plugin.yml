@@ -1,5 +1,5 @@
 name: CopperOxidation
-version: '0.0.1'
+version: '0.0.2'
 main: org.zawarka.copperOxidation.CopperOxidation219
 api-version: '1.21'
 authors: [ Zawarka03 ]

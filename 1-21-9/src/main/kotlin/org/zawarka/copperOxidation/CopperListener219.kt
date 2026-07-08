@@ -70,7 +70,7 @@ open class CopperListener219 : CopperListener17() {
         successAction(success, player, item, block)
     }
 
-    private fun copperGolemStatue(block: Block, next: Material, data: CopperGolemStatue, player: Player): Boolean {
+    protected open fun copperGolemStatue(block: Block, next: Material, data: CopperGolemStatue, player: Player): Boolean {
         if (!player.isSneaking) return false
 
         val newData = next.createBlockData() as? CopperGolemStatue ?: return false

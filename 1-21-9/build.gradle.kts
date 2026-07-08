@@ -1,11 +1,11 @@
 plugins {
-    kotlin("jvm") version "2.1.20"
-    id("com.gradleup.shadow") version "8.3.0"
-    id("xyz.jpenilla.run-paper") version "2.3.1"
+    kotlin("jvm")
+    id("com.gradleup.shadow")
+    id("xyz.jpenilla.run-paper")
 }
 
 group = "org.zawarka"
-version = "0.0.1"
+version = "0.0.2"
 
 repositories {
     mavenCentral()
@@ -17,7 +17,6 @@ repositories {
 dependencies {
     compileOnly("org.spigotmc:spigot-api:1.21.9-R0.1-SNAPSHOT")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
-    implementation(project(":1-21"))
     implementation(project(":1-17"))
 }
 
@@ -27,6 +26,19 @@ tasks {
         // This is the only required configuration besides applying the plugin.
         // Your plugin's jar (or shadowJar if present) will be used automatically.
         minecraftVersion("1.21")
+    }
+    shadowJar {
+        dependencies {
+            // Only merge bStats into the final jar, no other dependencies
+            exclude { it.moduleGroup != "org.bstats" && it.moduleGroup != project.group.toString() }
+        }
+
+        // Relocate bStats into the plugin's package to avoid conflicts with other
+        // plugins using bStats
+        relocate("org.bstats", project.group.toString())
+
+        val mineVersion = "1.21.9"
+        archiveFileName.set("copper-oxidation-${mineVersion}+.jar")
     }
 }
 
